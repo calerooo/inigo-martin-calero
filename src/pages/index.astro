@@ -1,0 +1,175 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import { dateRange } from "@lib/utils";
+import { SITE, HOME, SOCIALS } from "@consts";
+
+const blog = (await getCollection("blog"))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+
+const allwork = (await getCollection("work"))
+  .sort((a, b) => {
+    const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+    return orderA - orderB;
+  })
+  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
+
+const work = await Promise.all(
+  allwork.map(async (item) => {
+    const { Content } = await item.render();
+    return { ...item, Content };
+  })
+);
+
+const projects = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a, b) => {
+    const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+    return orderA - orderB;
+  })
+  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+
+---
+
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <div class="space-y-20">
+      <section class="space-y-6">
+        <div class="space-y-2">
+          <h1 class="animate text-2xl sm:text-3xl font-semibold tracking-tight text-black dark:text-white">
+            Iñigo Martín-Calero
+          </h1>
+          <p class="animate font-serif text-xl leading-snug text-black dark:text-white">
+            I founded a startup with over 150,000 users, shut it down, and now work at Google. I keep building and looking for what's next.
+          </p>
+        </div>
+        <article class="space-y-4">
+          <p class="animate">
+            At Google, I built an internal AI tool that cut a 12-hour client audit down to 120 seconds. It ranked #1 across EMEA and is used by 5,000+ Googlers.
+          </p>
+          <p class="animate">
+            In my free time I scout startups for LvlUp Ventures, a VC firm. I like connecting people, selling, and launching new products and startups.
+          </p>
+        </article>
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-widest text-black dark:text-white">
+            Work Experience
+          </h2>
+          <Link href="/work">
+            See all work
+          </Link>
+        </div>
+        <ul class="flex flex-col space-y-8">
+          {work.map(entry => {
+            const range = dateRange(entry.data.dateStart, entry.data.dateEnd);
+            return (
+              <li>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <div class="font-semibold text-black dark:text-white">
+                    {entry.data.company}
+                  </div>
+                  {range && (
+                    <div class="text-sm opacity-75">
+                      {range}
+                    </div>
+                  )}
+                </div>
+                <div class="text-sm opacity-75">
+                  {entry.data.role}
+                </div>
+                <article class="mt-2">
+                  <entry.Content />
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section class="animate space-y-6">
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-black dark:text-white">
+          Things I've Built
+        </h2>
+        <div class="space-y-4">
+          <article>
+            <p>
+              Two hackathons won in Silicon Valley, with the Clivi team:
+            </p>
+          </article>
+          <ul class="flex flex-col space-y-3">
+            <li>
+              <article>
+                <p>
+                  <Link href="https://lnkd.in/p/e9rvK_3n" external><strong class="font-semibold text-black dark:text-white">Draper University Hero Training Hackathon</strong></Link> (Summer 2024) — won with AIQUITY, against founding teams from 37 countries, building from idea to working MVP in 48 hours.
+                </p>
+              </article>
+            </li>
+            <li>
+              <article>
+                <p>
+                  <Link href="https://lnkd.in/p/eENPbBkq" external><strong class="font-semibold text-black dark:text-white">AWS Gen AI Loft, San Francisco</strong></Link> (2024) — won with the Clivi team; AWS featured us after the event.
+                </p>
+              </article>
+            </li>
+          </ul>
+        </div>
+        <ul class="flex flex-col">
+          {projects.map(project => (
+            <li>
+              <ArrowCard entry={project} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-6">
+        <div class="flex flex-wrap gap-y-2 items-center justify-between">
+          <h2 class="text-sm font-semibold uppercase tracking-widest text-black dark:text-white">
+            Latest posts
+          </h2>
+          <Link href="/blog">
+            See all posts
+          </Link>
+        </div>
+        <ul class="flex flex-col gap-4">
+          {blog.map(post => (
+            <li>
+              <ArrowCard entry={post} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-widest text-black dark:text-white">
+          Let's Connect
+        </h2>
+        <article>
+          <p>
+            Founding, investing, or just want to build something together? Write me at <a href="mailto:imartincalero@gmail.com">imartincalero@gmail.com</a>, or find me on X or LinkedIn.
+          </p>
+        </article>
+        <ul class="flex flex-wrap gap-2">
+          {SOCIALS.map((SOCIAL, index) => (
+            <li class="flex gap-x-2 text-nowrap">
+              <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
+                {SOCIAL.NAME}
+              </Link>
+              {index < SOCIALS.length - 1 && "/"}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>
