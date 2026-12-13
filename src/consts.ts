@@ -14,8 +14,8 @@ export const HOME: Metadata = {
 };
 
 export const BLOG: Metadata = {
-  TITLE: "Blog",
-  DESCRIPTION: "Notes and writing by Iñigo Martín-Calero.",
+  TITLE: "Writings",
+  DESCRIPTION: "Reflections on building, business, and what's next.",
 };
 
 export const WORK: Metadata = {

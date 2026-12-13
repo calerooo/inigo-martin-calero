@@ -1,0 +1,25 @@
+---
+type Props = {
+  company: string;
+};
+
+const { company } = Astro.props;
+
+const LOGO_MAP: Record<string, string> = {
+  "Google": "/logos/google.png",
+  "Clivi": "/logos/clivi.png",
+  "LvlUp Ventures": "/logos/lvlup.png",
+};
+
+const src = LOGO_MAP[company];
+---
+
+{src && (
+  <img
+    src={src}
+    alt=""
+    width="20"
+    height="20"
+    class="size-5 shrink-0 rounded object-cover"
+  />
+)}

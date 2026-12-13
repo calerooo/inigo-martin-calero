@@ -16,10 +16,7 @@ Run from the repository root:
 
 ## Structure
 
-- **Home (`/`)**: Hero positioning & proof, **Work Experience** (Google, Clivi, LvlUp Ventures), **Things I've Built** (Silicon Valley hackathons + chronological side quests with full text and no links), **Latest posts**, and **Let's Connect** (email, X, and LinkedIn).
-- **Navigation**: `blog` (`/blog`), `work` (`/work`), `built` (`/projects`, archive of side quests under **Things I've Built**).
+- **Home (`/`)**: Hero positioning & proof, **Work Experience** (Google, Clivi, LvlUp Ventures), **Things I've Built** (Silicon Valley hackathons + chronological side quests with full text and no links), **Writings**, and **Let's Connect** (email, X, and LinkedIn).
+- **Navigation**: `writings` (`/blog`), `work` (`/work`), `built` (`/projects`, archive of side quests under **Things I've Built**).
+- **Writings**: Published essays live in `src/content/blog/` and are listed at `/blog` and on the home page.
 - **Social / SEO**: Default Open Graph & Twitter card image at `public/og.png`, monochrome `I` monogram favicons (`public/favicon-light.svg`, `public/favicon-dark.svg`).
-
-## Placeholders still pending
-
-- **Blog posts**: `src/content/blog/` currently contains three Lorem Ipsum placeholder posts with placeholder dates in Nov–Dec 2026. Replace them with real writing before publishing.

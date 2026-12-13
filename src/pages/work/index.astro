@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
+import CompanyLogo from "@components/CompanyLogo.astro";
 import { dateRange } from "@lib/utils";
 import { WORK } from "@consts";
 
@@ -32,9 +33,10 @@ const work = await Promise.all(
             const range = dateRange(entry.data.dateStart, entry.data.dateEnd);
             return (
               <li class="animate">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-                  <div class="font-semibold text-black dark:text-white">
-                    {entry.data.company}
+                <div class="flex flex-wrap items-center justify-between gap-x-2">
+                  <div class="flex items-center gap-2 font-semibold text-black dark:text-white">
+                    <CompanyLogo company={entry.data.company} />
+                    <span>{entry.data.company}</span>
                   </div>
                   {range && (
                     <div class="text-sm opacity-75">

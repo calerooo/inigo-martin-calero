@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import ArrowCard from "@components/ArrowCard.astro";
+import CompanyLogo from "@components/CompanyLogo.astro";
 import Link from "@components/Link.astro";
 import { dateRange } from "@lib/utils";
 import { SITE, HOME, SOCIALS } from "@consts";
@@ -42,13 +43,22 @@ const projects = (await getCollection("projects"))
   <Container>
     <div class="space-y-20">
       <section class="space-y-6">
-        <div class="space-y-2">
-          <h1 class="animate text-2xl sm:text-3xl font-semibold tracking-tight text-black dark:text-white">
-            Iñigo Martín-Calero
-          </h1>
-          <p class="animate font-serif text-xl leading-snug text-black dark:text-white">
-            I founded a startup with over 150,000 users, shut it down, and now work at Google. I keep building and looking for what's next.
-          </p>
+        <div class="space-y-4">
+          <img
+            src="/inigo.jpg"
+            alt="Iñigo Martín-Calero"
+            width="64"
+            height="64"
+            class="animate size-16 rounded-full object-cover"
+          />
+          <div class="space-y-2">
+            <h1 class="animate text-2xl sm:text-3xl font-semibold tracking-tight text-black dark:text-white">
+              Iñigo Martín-Calero
+            </h1>
+            <p class="animate font-serif text-xl leading-snug text-black dark:text-white">
+              I founded a startup with over 150,000 users, shut it down, and now work at Google. I keep building and looking for what's next.
+            </p>
+          </div>
         </div>
         <article class="space-y-4">
           <p class="animate">
@@ -74,9 +84,10 @@ const projects = (await getCollection("projects"))
             const range = dateRange(entry.data.dateStart, entry.data.dateEnd);
             return (
               <li>
-                <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-                  <div class="font-semibold text-black dark:text-white">
-                    {entry.data.company}
+                <div class="flex flex-wrap items-center justify-between gap-x-2">
+                  <div class="flex items-center gap-2 font-semibold text-black dark:text-white">
+                    <CompanyLogo company={entry.data.company} />
+                    <span>{entry.data.company}</span>
                   </div>
                   {range && (
                     <div class="text-sm opacity-75">
@@ -135,10 +146,10 @@ const projects = (await getCollection("projects"))
       <section class="animate space-y-6">
         <div class="flex flex-wrap gap-y-2 items-center justify-between">
           <h2 class="text-sm font-semibold uppercase tracking-widest text-black dark:text-white">
-            Latest posts
+            Writings
           </h2>
           <Link href="/blog">
-            See all posts
+            See all writings
           </Link>
         </div>
         <ul class="flex flex-col gap-4">
